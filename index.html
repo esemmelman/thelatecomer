@@ -20,23 +20,50 @@ small{color:#736d64}
 #meter{height:min(82svh,810px);width:auto;max-width:43%;overflow:visible}
 #level{transition:transform .35s ease-out}
 @media(min-width:781px) and (max-width:1120px){header{font-size:19px;gap:6px;white-space:nowrap}header svg{width:24px}}
+[hidden]{display:none!important}
+a:not([aria-current]){background:transparent;border-color:transparent}
+a:hover{background:#405768}
+a{margin-bottom:6px}
+a svg{stroke:#ff9988}
+button{cursor:pointer;border:0;border-radius:8px;padding:10px 16px;font:inherit;color:white;background:#244252}
+button:hover{background:#405768}
+#sync{margin-top:24px;background:transparent;color:#f9c59d;text-decoration:underline}
+dialog{max-width:min(400px,90vw);border:none;border-radius:14px;padding:24px;color:inherit}
+dialog::backdrop{background:#14243188}
+dialog input,form input,textarea{font:17px Arial;padding:10px;text-align:left;height:auto;border:1px solid #cdc7bd;border-radius:8px;width:100%;margin:7px 0 16px;resize:vertical}
+#notes{width:min(94%,700px);margin:0 auto;padding:36px 12px}
+#notesMain{display:block;min-width:0}
+h1,h2{font-family:Georgia;font-weight:normal}
+article{padding:18px 0;border-top:1px solid #d7d2c7}
+article p{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+article button,#cancel{background:transparent;color:#244252;padding:5px 14px 5px 0;text-decoration:underline}
+#feedback{color:#a93427}
 @media(max-width:780px){
-body{display:grid;grid-template-columns:auto 1fr;grid-template-rows:58px 62px auto}
-aside,main{display:contents}
-header{grid-column:1/-1;margin:0;padding:0 16px;background:#192e3b;color:#fff9eb;font-size:21px}
-a{margin-left:12px;padding:12px;gap:8px}
-section{position:relative;inset:auto;margin-left:12px;width:min(42vw,180px)}
+body{display:block}
+aside{width:100%;padding:10px;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+header{grid-column:1/3;margin:0;font-size:19px;gap:5px}
+a{padding:10px 4px;gap:4px;justify-content:center;font-size:14px;margin:0}
+a svg{width:16px}
+#sync{grid-column:3;grid-row:1;margin:0;font-size:14px;padding:6px}
+main{min-height:0;gap:14px;padding-top:16px}
+section{position:relative;inset:auto;width:165px}
 input{height:44px}
-output,small{position:absolute;width:100%;left:0;top:100%;margin:4px 0;font-size:15px}
-small{top:calc(100% + 19px)}
-#status{top:calc(100% + 40px);font-size:12px}
-#meter{grid-column:1/-1;justify-self:center;margin-top:78px;height:clamp(350px,100svh - 210px,760px)}
+output{margin:6px auto;font-size:17px}
+#meter{height:clamp(360px,100svh - 246px,760px)}
+#status{position:static}
+#notes{padding-top:0}
 }
 </style>
 <aside>
 <header><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="#f9c59d" stroke-width="1.7"><path d="M16 8Q10 4 2 6V26Q10 24 16 28Q22 24 30 26V6Q22 4 16 8V28"/></svg>The Latecomer</header>
 <a href="#progress" aria-current="page"><svg width="20" height="20" stroke="#ff9988" stroke-width="3" stroke-linecap="round"><path d="M3 17V12M10 17V7M17 17V3"/></svg>Progress</a>
+<a href="https://read.amazon.com/?asin=B092T9M6LJ" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" fill="none" stroke-width="1.6"><path d="M10 5Q6 2 1 4V17Q6 15 10 18Q14 15 19 17V4Q14 2 10 5V18"/></svg>Read</a>
+<a href="#notes"><svg width="20" height="20" fill="none" stroke-width="1.6"><rect x="3" y="2" width="14" height="16" rx="2"/><path d="M6 7h8M6 11h8M6 15h4"/></svg>Notes</a>
+<button id="sync">Sync devices</button>
 </aside>
+<dialog><h2>Sync devices</h2><p>Open this private link on your other devices. Anyone with the link can view and change your progress and notes.</p>
+<input readonly aria-label="Private sync link" id="link">
+<button id="copy">Copy link</button> <button id="close">Done</button></dialog>
 <main id="progress">
 <section>
 <input id="page" inputmode="numeric" autocomplete="off" placeholder="Page" aria-label="Page number from 0 to 417" aria-describedby="status">
@@ -59,5 +86,15 @@ small{top:calc(100% + 19px)}
 <g id="ticks" fill="#243947" font-family="Arial" font-size="18"></g>
 </svg>
 </main>
+<main hidden id="notesMain"><div id="notes">
+<h1>Notes</h1>
+<form>
+<label>Page Number<input type="number" min="1" max="417" required id="number"></label>
+<label>Note<textarea rows="4" required maxlength="20000" id="note"></textarea></label>
+<button id="submitNote">Save note</button> <button type="button" hidden id="cancel">Cancel</button>
+</form>
+<p role="status" id="feedback"></p>
+<div id="list"></div>
+</div></main>
 <script src="app.js"></script>
 </html>
