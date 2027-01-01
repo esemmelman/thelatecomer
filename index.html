@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Latecomer | Progress</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;display:flex;background:#fbf8f1;color:#202f3d;font:16px Arial,sans-serif}
+aside{width:clamp(205px,21vw,300px);background:#192e3b;color:#fff9eb;padding:48px 18px}
+header{display:flex;align-items:center;gap:12px;font:24px Georgia;margin:0 8px 48px}
+a{display:flex;align-items:center;gap:14px;padding:16px 20px;background:#324754;color:white;text-decoration:none;border-radius:9px;border-left:4px solid #ff7969}
+main{min-height:100svh;flex:1;display:flex;align-items:center;justify-content:center;gap:clamp(25px,9vw,165px)}
+section{width:clamp(160px,20vw,280px);position:relative;text-align:center}
+input{width:100%;text-align:center;font:clamp(56px,7vw,102px) Georgia;color:inherit;padding:12px 0;border:1px solid #d7d2c7;border-radius:16px;background:#fffefa;box-shadow:0 5px 14px #37291509}
+input:focus{outline:2px solid #b53c31;outline-offset:4px}
+input::placeholder{font:italic .55em Georgia;color:#857e73;vertical-align:middle}
+output{display:block;margin:22px auto 10px;font:22px Georgia}
+small{color:#736d64}
+#status{position:absolute;top:110%;left:0;width:100%;color:#a93427;font-size:14px}
+#meter{height:min(82svh,810px);width:auto;max-width:43%;overflow:visible}
+#level{transition:transform .35s ease-out}
+@media(max-width:720px){
+body{display:block}aside{width:100%;padding:14px;display:flex;align-items:center;justify-content:space-between}header{margin:0;font-size:20px;gap:6px}a{padding:10px;font-size:14px;gap:6px}
+main{min-height:calc(100svh - 82px);gap:4vw}section{width:42vw}#meter{height:min(72svh,135vw)}output{font-size:18px}
+}
+</style>
+<aside>
+<header><svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="#f9c59d" stroke-width="1.7"><path d="M16 8Q10 4 2 6V26Q10 24 16 28Q22 24 30 26V6Q22 4 16 8V28"/></svg>The Latecomer</header>
+<a href="#progress" aria-current="page"><svg width="20" height="20" stroke="#ff9988" stroke-width="3" stroke-linecap="round"><path d="M3 17V12M10 17V7M17 17V3"/></svg>Progress</a>
+</aside>
+<main id="progress">
+<section>
+<input id="page" inputmode="numeric" autocomplete="off" placeholder="Page" aria-label="Page number from 0 to 417" aria-describedby="status">
+<output id="count" for="page"></output>
+<small id="remaining"></small>
+<div id="status" role="status"></div>
+</section>
+<svg id="meter" viewBox="0 0 200 680" role="img" aria-label="Reading progress">
+<defs>
+<linearGradient id="red"><stop stop-color="#cf2527"/><stop offset=".42" stop-color="#fa5044"/><stop offset="1" stop-color="#da2827"/></linearGradient>
+<clipPath id="tube"><rect x="50" y="29" width="42" height="575" rx="21"/></clipPath>
+</defs>
+<path d="M40 560V50a31 31 0 0 1 62 0V560a55 55 0 1 1-62 0Z" fill="#fff" stroke="#243947" stroke-width="4"/>
+<g clip-path="url(#tube)">
+<rect x="50" y="29" width="42" height="575" fill="#edeae3"/>
+<rect id="level" x="50" width="42" height="600" fill="url(#red)"/>
+</g>
+<circle cx="71" cy="605.4" r="45" fill="url(#red)"/>
+<path d="M59 53V550M39 608Q39 593 50 585" fill="none" stroke="white" stroke-opacity=".48" stroke-width="6" stroke-linecap="round"/>
+<g id="ticks" fill="#243947" font-family="Arial" font-size="18"></g>
+</svg>
+</main>
+<script src="app.js"></script>
+</html>
