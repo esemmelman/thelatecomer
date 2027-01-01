@@ -1,12 +1,11 @@
 const page = document.querySelector('#page');
 const message = document.querySelector('#status');
 const topPage = 417;
-const y = n => 544 - 515 * (n / topPage) ** .42;
-const labels = [0, 10, 25, 50, 75, 100, 150, 200, 250, 300, 350, 417];
+const y = n => 544 - 515 * (n / topPage);
+const labels = [0, 50, 100, 150, 200, 250, 300, 350, 400, 417];
 document.querySelector('#ticks').innerHTML = labels.map((n,i) => {
   let marks = '';
-  if (i) for (let j=1; j<5; j++) {
-    const v = labels[i-1] + (n-labels[i-1])*j/5;
+  if (i) for (let v=labels[i-1]+10; v<n; v+=10) {
     marks += '<path stroke="#998f80" d="M114 '+y(v)+'h9"/>';
   }
   return marks + '<g transform="translate(114 '+y(n)+')"><path stroke="currentColor" stroke-width="2" d="M0 0h21"/><text x="30" y="6">'+n+'</text></g>';
